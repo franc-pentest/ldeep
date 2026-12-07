@@ -258,6 +258,7 @@ def format_ace(ace, schema_guids, rights_guids):
         "Size": ace["Size"],
         "Flags": format_bitmask(ace["Raw Flags"], ACE_FLAGS, 8),
         "Access Required": format_access_mask(mask),
+        "Raw Access Required": mask,
         "SID": resolve_sid_name(ace["SID"]),
     }
     if "Raw Object Flags" in ace:
