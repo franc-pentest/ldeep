@@ -638,7 +638,7 @@ class LdapActiveDirectoryView(ActiveDirectoryView):
     def all_attributes(self):
         return self.attributes
 
-    def query(self, ldapfilter, attributes=[], base=None, scope=None):
+    def query(self, ldapfilter, attributes=[], base=None, scope=None, controls=None):
         """
         Perform a query to the LDAP server and return the results as a generator.
 
@@ -646,10 +646,12 @@ class LdapActiveDirectoryView(ActiveDirectoryView):
         @attributes: List of attributes to retrieved with the query.
         @base: Base to use during the request.
         @scope: Scope to use during the request.
+        @controls: LDAP controls for this query only (default: the engine-wide ones).
 
         @return a generator yielding records.
         """
         attributes = self.attributes if attributes == [] else attributes
+        controls = self.controls if controls is None else controls
         # result_set = []
         try:
             entry_generator = self.ldap.extend.standard.paged_search(
@@ -657,7 +659,7 @@ class LdapActiveDirectoryView(ActiveDirectoryView):
                 search_filter=ldapfilter,
                 search_scope=scope or self.search_scope,
                 attributes=attributes,
-                controls=self.controls,
+                controls=controls,
                 paged_size=self.page_size,
                 generator=True,
             )

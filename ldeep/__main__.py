@@ -1064,7 +1064,6 @@ class Ldeep(Command):
         verbose = kwargs.get("verbose", False)
 
         # Primary/Secondary Sites
-        self.engine.set_controls(LDAP_SERVER_SD_FLAGS_OID_SEC_DESC)
         if verbose:
             attributes = ["*", "+", "ntSecurityDescriptor"]
         else:
@@ -1073,6 +1072,7 @@ class Ldeep(Command):
         results = self.engine.query(
             self.engine.PRIMARY_SCCM_FILTER(),
             attributes,
+            controls=LDAP_SERVER_SD_FLAGS_OID_SEC_DESC,
         )
 
         try:
@@ -1081,7 +1081,6 @@ class Ldeep(Command):
             error(e, close_array=verbose)
 
         # Management points
-        self.engine.set_controls()
         if verbose:
             attributes = self.engine.all_attributes()
         else:
@@ -1924,7 +1923,6 @@ class Ldeep(Command):
                             print(f"{computer_entry['dNSHostName']}:reader:{name}")
                             readers.add(ace["SID"])
 
-        self.engine.set_controls(LDAP_SERVER_SD_FLAGS_OID_SEC_DESC)
         try:
             attributes = (
                 ALL
@@ -1937,7 +1935,11 @@ class Ldeep(Command):
                 ]
             )
             # LAPSv1
-            entries = self.engine.query(self.engine.LAPS_FILTER(computer), attributes)
+            entries = self.engine.query(
+                self.engine.LAPS_FILTER(computer),
+                attributes,
+                controls=LDAP_SERVER_SD_FLAGS_OID_SEC_DESC,
+            )
             if not verbose:
                 for entry in entries:
                     cn = entry["dNSHostName"]
@@ -1972,7 +1974,11 @@ class Ldeep(Command):
                     "nTSecurityDescriptor",
                 ]
             )
-            entries = self.engine.query(self.engine.LAPS2_FILTER(computer), attributes)
+            entries = self.engine.query(
+                self.engine.LAPS2_FILTER(computer),
+                attributes,
+                controls=LDAP_SERVER_SD_FLAGS_OID_SEC_DESC,
+            )
             computers = list(entries)
             computer_count = len(computers)
             if computer_count > 0:
