@@ -259,7 +259,15 @@ class CacheActiveDirectoryView(ActiveDirectoryView):
     def set_controls(self, controls):
         pass
 
-    def query(self, cachefilter, attributes=[], base=None, scope=None, **filter_args):
+    def query(
+        self,
+        cachefilter,
+        attributes=[],
+        base=None,
+        scope=None,
+        controls=None,
+        **filter_args,
+    ):
         """
         Perform a query to cache files.
 
@@ -267,6 +275,7 @@ class CacheActiveDirectoryView(ActiveDirectoryView):
         @attributes: only use to deduce the file formats to use (`lst` or `json`).
         @base: Not implemented.
         @scope: Not implemented.
+        @controls: Not applicable to cache files.
 
         @return a list of records.
         """
